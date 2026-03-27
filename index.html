@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMIFO — Documentation Audit & Action Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --nu: #820AD1;
+      --nu-light: #F3E8FF;
+      --nu-dark: #5B21B6;
+      --high: #DC2626;
+      --high-bg: #FEF2F2;
+      --high-border: #FCA5A5;
+      --medium: #D97706;
+      --medium-bg: #FFFBEB;
+      --medium-border: #FCD34D;
+      --low: #16A34A;
+      --low-bg: #F0FDF4;
+      --low-border: #86EFAC;
+      --text: #111827;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --bg: #F9FAFB;
+      --white: #FFFFFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* ── HEADER ── */
+    .hero {
+      background: linear-gradient(135deg, #820AD1 0%, #4C1D95 100%);
+      color: white;
+      padding: 72px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      opacity: 0.85;
+      margin-bottom: 28px;
+    }
+    .hero-meta {
+      display: inline-flex;
+      gap: 24px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 10px 28px;
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .stat {
+      padding: 18px 40px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--nu);
+      line-height: 1;
+    }
+    .stat-value.green { color: var(--low); }
+    .stat-value.red { color: var(--high); }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 5px;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 980px;
+      margin: 48px auto;
+      padding: 0 28px;
+    }
+
+    /* ── EXEC SUMMARY ── */
+    .exec {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 36px;
+      margin-bottom: 36px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .exec-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--nu);
+      margin-bottom: 16px;
+    }
+    .exec p {
+      color: var(--text);
+      margin-bottom: 20px;
+      font-size: 0.97rem;
+      line-height: 1.75;
+    }
+    .alert-box {
+      background: var(--high-bg);
+      border-left: 4px solid var(--high);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      font-size: 0.88rem;
+      color: #7F1D1D;
+      line-height: 1.6;
+    }
+
+    /* ── SECTION CARD ── */
+    .section-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 36px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 32px;
+      background: var(--nu-light);
+      border-bottom: 1px solid #DDD6FE;
+    }
+    .section-num {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--nu);
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .section-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--nu-dark);
+    }
+    .section-body { padding: 32px; }
+
+    /* ── SUBSECTION ── */
+    .sub-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      margin-top: 28px;
+    }
+    .sub-label:first-child { margin-top: 0; }
+
+    /* ── FINDING ITEM ── */
+    .finding {
+      display: flex;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .f-code {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--nu);
+      background: var(--nu-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      height: fit-content;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+    .f-text { font-size: 0.88rem; line-height: 1.6; }
+    .f-text strong { color: var(--text); }
+
+    /* ── ACTION ITEM ── */
+    .action {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid;
+      margin-bottom: 8px;
+    }
+    .action.high  { background: var(--high-bg);   border-color: var(--high-border); }
+    .action.med   { background: var(--medium-bg);  border-color: var(--medium-border); }
+    .action.low   { background: var(--low-bg);     border-color: var(--low-border); }
+
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+    .badge.h { background: var(--high);   color: white; }
+    .badge.m { background: var(--medium); color: white; }
+    .badge.l { background: var(--low);    color: white; }
+
+    .a-code {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      margin-top: 3px;
+      min-width: 44px;
+    }
+    .a-text { font-size: 0.88rem; line-height: 1.55; flex: 1; }
+
+    /* ── STRUCTURE TREE ── */
+    .struct-tree {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: white;
+    }
+    .st-root {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, var(--nu-light), #EDE9FE);
+      border-bottom: 2px solid #DDD6FE;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--nu-dark);
+    }
+    .st-root-name { flex: 1; }
+    .st-branch { border-bottom: 1px solid var(--border); }
+    .st-branch:last-child { border-bottom: none; }
+    .st-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px 12px 20px;
+      background: #FAFAFF;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #374151;
+      border-bottom: 1px solid var(--border);
+    }
+    .st-section-icon { font-size: 1rem; flex-shrink: 0; }
+    .st-section-name { flex: 1; }
+    .st-items { padding: 2px 0; }
+    .st-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 20px 9px 44px;
+      font-size: 0.84rem;
+      color: #374151;
+      border-bottom: 1px solid #F3F4F6;
+      position: relative;
+    }
+    .st-item::before {
+      content: '';
+      position: absolute;
+      left: 22px;
+      top: 50%;
+      width: 14px;
+      height: 1px;
+      background: #D1D5DB;
+    }
+    .st-item:last-child { border-bottom: none; }
+    .st-item.st-l2 { padding-left: 68px; }
+    .st-item.st-l2::before { left: 46px; }
+    .st-item-name { flex: 1; }
+    .st-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .st-ok   { background: #DCFCE7; color: #15803D; }
+    .st-miss { background: #FEE2E2; color: #DC2626; }
+    .st-warn { background: #FFFBEB; color: #D97706; }
+    .st-move { background: #EFF6FF; color: #1D4ED8; }
+    .st-note {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* ── QUALITY CARDS ── */
+    .q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media(max-width:700px) { .q-grid { grid-template-columns: 1fr; } }
+    .q-card {
+      border-radius: 10px;
+      padding: 16px 18px;
+      border: 1px solid;
+      font-size: 0.86rem;
+    }
+    .q-card.good { background: var(--low-bg);    border-color: var(--low-border); }
+    .q-card.bad  { background: #FFF7ED;          border-color: #FED7AA; }
+    .q-card-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+    .q-card.good .q-card-title { color: #15803D; }
+    .q-card.bad  .q-card-title { color: #C2410C; }
+    .q-card-body { color: var(--text); line-height: 1.55; }
+
+    /* ── MISSING ITEMS ── */
+    .m-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid;
+      margin-bottom: 8px;
+    }
+    .m-code {
+      font-weight: 700;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-top: 1px;
+    }
+    .m-text { font-size: 0.88rem; line-height: 1.6; }
+
+    /* ── TEMPLATES TABLE ── */
+    .tmpl-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .tmpl-table th {
+      background: var(--nu);
+      color: white;
+      padding: 12px 18px;
+      text-align: left;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 600;
+    }
+    .tmpl-table td {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .tmpl-table tr:last-child td { border-bottom: none; }
+    .tmpl-table tr:nth-child(even) td { background: var(--bg); }
+    .tmpl-name { font-weight: 700; color: var(--nu); white-space: nowrap; }
+
+    /* ── MASTER TABLE ── */
+    .master-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    .master {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .master th {
+      background: var(--nu);
+      color: white;
+      padding: 12px 18px;
+      text-align: left;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+    .master td { padding: 11px 18px; border-bottom: 1px solid var(--border); }
+    .master tr:last-child td { border-bottom: none; }
+    .tier-row td {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      letter-spacing: 0.03em;
+    }
+    .tier-h  { background: #FEE2E2; }
+    .tier-m  { background: #FEF3C7; }
+    .tier-l  { background: #DCFCE7; }
+    .row-h   { background: var(--high-bg); }
+    .row-m   { background: var(--medium-bg); }
+    .row-l   { background: var(--low-bg); }
+    .master td:first-child { font-weight: 700; color: var(--text-muted); width: 36px; }
+    .master td:nth-child(3) { color: var(--text-muted); font-size: 0.78rem; }
+    .master td:nth-child(4) { color: var(--text-muted); font-size: 0.78rem; }
+
+    /* ── DOING WELL ── */
+    .well {
+      background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+      border: 1px solid var(--low-border);
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 36px;
+    }
+    .well-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #15803D;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .well-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .well-item::before { content: "✅"; flex-shrink: 0; }
+
+    /* ── AGENDA ── */
+    .agenda {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 48px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .agenda-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .agenda-row {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .agenda-row:last-child { border-bottom: none; }
+    .agenda-time {
+      background: var(--nu-light);
+      color: var(--nu);
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      margin: 0 28px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─────────────────── HERO ─────────────────── -->
+<div class="hero">
+  <div class="hero-label">Global Money In From Others · GMIFO / MIFO</div>
+  <h1>Confluence Space<br>Documentation Audit</h1>
+  <div class="hero-sub">Structured review with prioritized action plan</div>
+  <div class="hero-meta">
+    <span>📅 2026-03-27</span>
+    <span>🔍 19 pages reviewed</span>
+    <span>✅ 30 action points</span>
+  </div>
+</div>
+
+<!-- ─────────────────── STATS BAR ─────────────────── -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-value">19</div><div class="stat-label">Pages Reviewed</div></div>
+  <div class="stat"><div class="stat-value green">37%</div><div class="stat-label">Have Real Content</div></div>
+  <div class="stat"><div class="stat-value red">5</div><div class="stat-label">Completely Empty</div></div>
+  <div class="stat"><div class="stat-value">12</div><div class="stat-label">High Priority Actions</div></div>
+  <div class="stat"><div class="stat-value">11</div><div class="stat-label">Medium Priority Actions</div></div>
+</div>
+
+<!-- ─────────────────── CONTAINER ─────────────────── -->
+<div class="container">
+
+  <!-- EXECUTIVE SUMMARY -->
+  <div class="exec">
+    <div class="exec-title">Executive Summary</div>
+    <p>The GMIFO Confluence space has a solid skeleton and a few standout pages, but suffers from four systemic problems: most parent/container pages are empty placeholders, naming is inconsistent across the space, there is no documentation template or standard, and critical team content — people, mission, architecture, onboarding — simply does not exist yet.</p>
+    <div class="alert-box">
+      ⚠️ The space <strong>looks organized from the outside but collapses on inspection</strong>. Only 37% of pages have substantive content. Five pages are completely empty stubs. The root home page itself is a placeholder that describes what should exist — rather than existing.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 1 — STRUCTURE                               -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div class="section-name">Structure Organization</div>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-label">Findings</div>
+
+      <div class="finding">
+        <span class="f-code">F1.1</span>
+        <span class="f-text"><strong>Root page is a placeholder.</strong> Says only "Aims to present the team and their scopes." Provides zero value to anyone landing on it for the first time.</span>
+      </div>
+      <div class="finding">
+        <span class="f-code">F1.2</span>
+        <span class="f-text"><strong>"Projects and Features" is wrongly nested inside "Engineering Life Jacket."</strong> The Life Jacket is an index/reference hub. Projects & Features is a major content area and should be a top-level section.</span>
+      </div>
+      <div class="finding">
+        <span class="f-code">F1.3</span>
+        <span class="f-text"><strong>"Planning Poker Story Points" lives at the root level</strong> when it belongs under Working Agreements.</span>
+      </div>
+      <div class="finding">
+        <span class="f-code">F1.4</span>
+        <span class="f-text"><strong>Working Agreements parent page is empty.</strong> Only the Maintenance sub-page has content. Daily work, development flow, and on-call agreements don't exist.</span>
+      </div>
+      <div class="finding">
+        <span class="f-code">F1.5</span>
+        <span class="f-text"><strong>"Discoveries" is an empty container page.</strong> No description or usage guide — just a parent with children floating inside it.</span>
+      </div>
+      <div class="finding">
+        <span class="f-code">F1.6</span>
+        <span class="f-text"><strong>All 3 project pages are completely empty.</strong> Salary Portability, Global QR Code, and Cobrar exist as stubs with zero documentation.</span>
+      </div>
+      <div class="finding">
+        <span class="f-code">F1.7</span>
+        <span class="f-text"><strong>Staging Users is buried 2 levels deep.</strong> Frequently accessed operational content should be at most 1 click from the root.</span>
+      </div>
+
+      <div class="sub-label">Recommended Structure</div>
+      <div class="struct-tree">
+
+        <!-- ROOT -->
+        <div class="st-root">
+          <span>📲</span>
+          <span class="st-root-name">GMIFO Home</span>
+          <span class="st-badge st-warn">⚠ Needs real content</span>
+        </div>
+
+        <!-- About the Team -->
+        <div class="st-branch">
+          <div class="st-section">
+            <span class="st-section-icon">👥</span>
+            <span class="st-section-name">About the Team</span>
+            <span class="st-badge st-miss">✗ Missing entirely</span>
+          </div>
+        </div>
+
+        <!-- Working Agreements -->
+        <div class="st-branch">
+          <div class="st-section">
+            <span class="st-section-icon">📋</span>
+            <span class="st-section-name">Working Agreements</span>
+          </div>
+          <div class="st-items">
+            <div class="st-item">
+              <span class="st-item-name">Daily Work &amp; Development Flow</span>
+              <span class="st-badge st-miss">✗ Missing</span>
+            </div>
+            <div class="st-item">
+              <span class="st-item-name">Maintenance Work Agreements</span>
+              <span class="st-badge st-ok">✅ Exists &amp; good</span>
+            </div>
+            <div class="st-item">
+              <span class="st-item-name">On-call Agreements</span>
+              <span class="st-badge st-miss">✗ Missing</span>
+            </div>
+            <div class="st-item">
+              <span class="st-item-name">Planning Poker Story Points</span>
+              <span class="st-badge st-move">↩ Relocate here</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects & Features -->
+        <div class="st-branch">
+          <div class="st-section">
+            <span class="st-section-icon">🏗</span>
+            <span class="st-section-name">Projects &amp; Features</span>
+            <span class="st-badge st-move">↩ Move to top level</span>
+          </div>
+          <div class="st-items">
+            <div class="st-item">
+              <span class="st-item-name">Salary Portability</span>
+              <span class="st-badge st-warn">⚠ Empty</span>
+            </div>
+            <div class="st-item">
+              <span class="st-item-name">Global QR Code</span>
+              <span class="st-badge st-warn">⚠ Empty</span>
+            </div>
+            <div class="st-item">
+              <span class="st-item-name">Cobrar</span>
+              <span class="st-badge st-warn">⚠ Empty</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discoveries -->
+        <div class="st-branch">
+          <div class="st-section">
+            <span class="st-section-icon">🔍</span>
+            <span class="st-section-name">Discoveries</span>
+          </div>
+          <div class="st-items">
+            <div class="st-item">
+              <span class="st-item-name">[Discovery] TEF and CUT Salary Payment Rails</span>
+              <span class="st-badge st-ok">✅ Excellent</span>
+            </div>
+            <div class="st-item">
+              <span class="st-item-name">[MIFO-389] Shuffle 2.0 Migration</span>
+              <span class="st-badge st-ok">✅ Excellent</span>
+            </div>
+            <div class="st-item">
+              <span class="st-item-name">...others</span>
+              <span class="st-badge st-warn">⚠ Mixed quality</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Engineering Life Jacket -->
+        <div class="st-branch">
+          <div class="st-section">
+            <span class="st-section-icon">🛟</span>
+            <span class="st-section-name">Engineering Life Jacket <span class="st-note">— index / reference hub</span></span>
+          </div>
+          <div class="st-items">
+            <div class="st-item">
+              <span class="st-item-name">RFCs</span>
+              <span class="st-badge st-warn">⚠ Bare links — needs table</span>
+            </div>
+            <div class="st-item">
+              <span class="st-item-name">ADRs</span>
+              <span class="st-badge st-warn">⚠ Bare links — needs table</span>
+            </div>
+            <div class="st-item">
+              <span class="st-item-name">PRDs</span>
+              <span class="st-badge st-warn">⚠ Bare links — needs table</span>
+            </div>
+            <div class="st-item">
+              <span class="st-item-name">Playbooks</span>
+            </div>
+            <div class="st-item st-l2">
+              <span class="st-item-name">Salary Portability Certificate Update</span>
+              <span class="st-badge st-ok">✅ Good playbook</span>
+            </div>
+            <div class="st-item">
+              <span class="st-item-name">Grafana Boards</span>
+              <span class="st-badge st-warn">⚠ Expiring links</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="sub-label">Action Points</div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A1.1</span><span class="a-text">Write real content for the root home page — mission, team scope, quick navigation links. This is the first thing anyone sees.</span></div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A1.2</span><span class="a-text">Move "Projects and Features" to the top level (sibling of Working Agreements and Discoveries).</span></div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A1.3</span><span class="a-text">Fill or archive the 3 empty project pages (Salary Portability, Global QR Code, Cobrar).</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A1.4</span><span class="a-text">Move "Planning Poker Story Points" under Working Agreements.</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A1.5</span><span class="a-text">Add a meaningful description/summary to the Discoveries parent page.</span></div>
+      <div class="action low"><span class="badge l">LOW</span><span class="a-code">A1.6</span><span class="a-text">Decide where Staging Users belongs and make it accessible from a more visible location.</span></div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 2 — NAMING                                  -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div class="section-name">Naming Convention</div>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-label">Findings</div>
+      <div class="finding">
+        <span class="f-code">F2.1</span>
+        <span class="f-text"><strong>GMIFO- prefix applied inconsistently.</strong> Applied to: Working Agreements, Engineering Life Jacket, Planning Poker, Staging Users. <em>Not applied</em> to: Maintenance Work Agreements, Discoveries, Salary Portability, Global QR Code, Cobrar. Rule should be: prefix for top-level sections, optional for sub-pages.</span>
+      </div>
+      <div class="finding">
+        <span class="f-code">F2.2</span>
+        <span class="f-text"><strong>Title case is inconsistent.</strong> "Working <em>agreements</em>" (lowercase) vs "Engineering Life Jacket" (title case) vs "Maintenance Work <em>agreements</em>" (mixed).</span>
+      </div>
+      <div class="finding">
+        <span class="f-code">F2.3</span>
+        <span class="f-text"><strong>Discovery naming has 5 different formats across 5 pages.</strong><br>
+          A) <code>[MIFO-389] Discovery: Tristram → Shuffle 2.0...</code> — Jira ticket + label<br>
+          B) <code>[Discovery] TEF and CUT Salary Payment Rails</code> — label only<br>
+          C) <code>GMIFO - QRCode custom notification using Torii/Papyro</code> — no type label<br>
+          D) <code>[Briefing] Salary Portability MX — Flow &amp; Risks Overview</code> — different type<br>
+          E) <code>Agentic-First Development: Experience Report</code> — no pattern<br>
+          Recommended standard: <strong>[DOCUMENT_TYPE] Short Title — Subtitle</strong>
+        </span>
+      </div>
+      <div class="finding">
+        <span class="f-code">F2.4</span>
+        <span class="f-text"><strong>Root page uses old branding</strong> "📲Global Money In (GMI) - From others" — should be updated to GMIFO.</span>
+      </div>
+      <div class="finding">
+        <span class="f-code">F2.5</span>
+        <span class="f-text"><strong>Emoji used on root page only.</strong> Either apply consistently to all section-level pages or remove from root.</span>
+      </div>
+
+      <div class="sub-label">Action Points</div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A2.1</span><span class="a-text">Define and document a naming convention (prefix rule, title case, discovery naming pattern).</span></div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A2.2</span><span class="a-text">Adopt standard document type prefixes: [Discovery], [RFC], [ADR], [Playbook], [Briefing]. Apply retroactively to existing pages.</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A2.3</span><span class="a-text">Apply Title Case to all page titles consistently.</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A2.4</span><span class="a-text">Update root page title from "GMI" to "GMIFO."</span></div>
+      <div class="action low"><span class="badge l">LOW</span><span class="a-code">A2.5</span><span class="a-text">Decide on emoji usage: add consistently to all section pages or remove from root.</span></div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 3 — DOCUMENTATION PATTERN                   -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div class="section-name">Pattern for Documentation</div>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-label">Findings</div>
+      <div class="finding"><span class="f-code">F3.1</span><span class="f-text"><strong>No standard template for Discoveries.</strong> The two best discovery pages have different but compatible structures. Others have no structure at all.</span></div>
+      <div class="finding"><span class="f-code">F3.2</span><span class="f-text"><strong>Metadata blocks inconsistent.</strong> TEF/CUT discovery has a clean table (Author, Status, Date, Squad, Related Epic, Slack). Most pages have nothing.</span></div>
+      <div class="finding"><span class="f-code">F3.3</span><span class="f-text"><strong>Document status tracked 3 different ways:</strong> Confluence status macro, plain text cell, or not tracked at all. Should use the Confluence status macro everywhere.</span></div>
+      <div class="finding"><span class="f-code">F3.4</span><span class="f-text"><strong>Engineering Life Jacket lists RFCs/ADRs as bare links.</strong> No title, description, owner, or status. Impossible to understand without clicking each one.</span></div>
+      <div class="finding"><span class="f-code">F3.5</span><span class="f-text"><strong>Playbooks lack a consistent structure.</strong> Certificate Update is excellent but there's no template others can follow.</span></div>
+      <div class="finding"><span class="f-code">F3.6</span><span class="f-text"><strong>Project pages have no template.</strong> Even when someone fills them in, there's no agreed structure to follow.</span></div>
+
+      <div class="sub-label">Recommended Templates</div>
+      <table class="tmpl-table">
+        <thead>
+          <tr><th style="width:140px">Template</th><th>Required Sections</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tmpl-name">Discovery</span></td>
+            <td>Metadata table · Abstract · Context · Key Questions (Q&amp;A) · Findings · Open Questions · Recommendations · Refining Tasks · References</td>
+          </tr>
+          <tr>
+            <td><span class="tmpl-name">Project Page</span></td>
+            <td>Overview · Architecture · Countries · Key Links · ADRs/RFCs · Playbooks · Open Work</td>
+          </tr>
+          <tr>
+            <td><span class="tmpl-name">Playbook</span></td>
+            <td>Trigger conditions · Prerequisites · Step-by-step instructions · Validation · Rollback procedure</td>
+          </tr>
+          <tr>
+            <td><span class="tmpl-name">Life Jacket Index</span></td>
+            <td>Table format: <strong>#  ·  Title  ·  Author  ·  Date  ·  Status  ·  Link</strong> — replace bare URL lists</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sub-label">Action Points</div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A3.1</span><span class="a-text">Create a Confluence Discovery template and pin it at the top of the Discoveries section.</span></div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A3.2</span><span class="a-text">Standardize metadata blocks (Author, Date, Status macro, Squad, Related Jira). Apply to all existing pages.</span></div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A3.3</span><span class="a-text">Reformat Engineering Life Jacket RFC/ADR/PRD lists as tables with title, author, date, and status.</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A3.4</span><span class="a-text">Create a Project Page template. Use Salary Portability as the reference example.</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A3.5</span><span class="a-text">Create a Playbook template. Use the Certificate Update page as the reference.</span></div>
+      <div class="action low"><span class="badge l">LOW</span><span class="a-code">A3.6</span><span class="a-text">Write a "How to document at GMIFO" guide inside Working Agreements.</span></div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 4 — QUALITY                                 -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div class="section-name">Quality of Information</div>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-label">Strong Pages — Reference Quality ✅</div>
+      <div class="q-grid">
+        <div class="q-card good">
+          <div class="q-card-title">Maintenance Work Agreements</div>
+          <div class="q-card-body">Clear purpose, explicit priority order, leadership agreements called out separately, rotation logistics explained. Best Working Agreements page in the space.</div>
+        </div>
+        <div class="q-card good">
+          <div class="q-card-title">Planning Poker Story Points</div>
+          <div class="q-card-body">Well-structured table, unambiguous definitions, practical coffee-break card. Immediately usable by any new engineer.</div>
+        </div>
+        <div class="q-card good">
+          <div class="q-card-title">[MIFO-389] Shuffle 2.0 Migration Discovery</div>
+          <div class="q-card-body">Outstanding. 7 answered Q&As, API mapping tables, risk assessment, effort estimates by FE/BE, dependency tracking, comprehensive references. Sets the bar.</div>
+        </div>
+        <div class="q-card good">
+          <div class="q-card-title">[Discovery] TEF and CUT Salary Payment Rails</div>
+          <div class="q-card-body">Excellent. Regulatory framing, risk map with severity flags, numbered open questions with owners, actionable recommendations, full references. Also sets the bar.</div>
+        </div>
+        <div class="q-card good">
+          <div class="q-card-title">Salary Portability Certificate Update</div>
+          <div class="q-card-body">Good step-by-step playbook with prerequisites and validation. Could be improved with a rollback procedure.</div>
+        </div>
+      </div>
+
+      <div class="sub-label" style="margin-top:24px">Weak Pages — Need Improvement ⚠️</div>
+      <div class="q-grid">
+        <div class="q-card bad">
+          <div class="q-card-title">Root / Parent Placeholder Pages (×4)</div>
+          <div class="q-card-body">Root, Working Agreements, Projects, and Discoveries parents all describe what should exist instead of existing. An empty placeholder signals neglect.</div>
+        </div>
+        <div class="q-card bad">
+          <div class="q-card-title">Engineering Life Jacket</div>
+          <div class="q-card-body">Good concept, poor execution. RFCs/ADRs listed as raw URLs with zero context. Grafana uses expiring "goto" deep links.</div>
+        </div>
+        <div class="q-card bad">
+          <div class="q-card-title">GMIFO - QRCode Notification</div>
+          <div class="q-card-body">Broken image (blob URL), stuck "In Review" with no date or resolution path, no metadata block at all.</div>
+        </div>
+        <div class="q-card bad">
+          <div class="q-card-title">Staging Users</div>
+          <div class="q-card-body">Raw JSON dumps mixed with plain text, inconsistent user IDs (CP-001 vs CP008), one entry with no ID label. Typo: "This are the available users."</div>
+        </div>
+      </div>
+
+      <div class="sub-label">Action Points</div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A4.1</span><span class="a-text">Fill or archive pure placeholder pages immediately. An empty placeholder is worse than nothing — it signals neglect.</span></div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A4.2</span><span class="a-text">Fix the Engineering Life Jacket: convert bare link lists into tables, replace expiring Grafana "goto" links with named dashboards.</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A4.3</span><span class="a-text">Fix Staging Users: add BR country header, standardize user ID format (CP-NNN consistently), fix the typo.</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A4.4</span><span class="a-text">Resolve QRCode Notification discovery: update status, fix broken image, add missing metadata, or archive it.</span></div>
+      <div class="action low"><span class="badge l">LOW</span><span class="a-code">A4.5</span><span class="a-text">Add rollback/contingency section to the Certificate Update playbook.</span></div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 5 — MISSING                                 -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div class="section-name">What Is Missing</div>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-label" style="color:var(--high)">🔴 Critical — Missing Entirely</div>
+      <div class="m-item" style="background:var(--high-bg); border-color:var(--high-border)">
+        <span class="m-code" style="background:#FEE2E2; color:var(--high)">M1</span>
+        <span class="m-text"><strong>Team Identity Page</strong> — Who is GMIFO? What do we own? Which countries? No orientation point for new joiners or external teams.</span>
+      </div>
+      <div class="m-item" style="background:var(--high-bg); border-color:var(--high-border)">
+        <span class="m-code" style="background:#FEE2E2; color:var(--high)">M2</span>
+        <span class="m-text"><strong>Team Directory / People</strong> — Names, roles (EM, PM, TL, Senior, Mid), time zones, Slack handles. Critical for cross-team collaboration.</span>
+      </div>
+      <div class="m-item" style="background:var(--high-bg); border-color:var(--high-border)">
+        <span class="m-code" style="background:#FEE2E2; color:var(--high)">M3</span>
+        <span class="m-text"><strong>Services &amp; Architecture Map</strong> — Which services does GMIFO own? (Wololo, Beggar, Chun-li, Torii, etc. appear in discoveries but are never listed or mapped together.)</span>
+      </div>
+      <div class="m-item" style="background:var(--high-bg); border-color:var(--high-border)">
+        <span class="m-code" style="background:#FEE2E2; color:var(--high)">M4</span>
+        <span class="m-text"><strong>Development Flow / Daily Work Agreements</strong> — PR review process, Jira workflow, deployment process, code review SLAs, feature flagging policy.</span>
+      </div>
+      <div class="m-item" style="background:var(--high-bg); border-color:var(--high-border)">
+        <span class="m-code" style="background:#FEE2E2; color:var(--high)">M5</span>
+        <span class="m-text"><strong>Onboarding Guide</strong> — Access requests, repos to clone, staging env setup, who to ask for what, first tasks for a new engineer.</span>
+      </div>
+
+      <div class="sub-label" style="color:var(--medium); margin-top:24px">🟡 Important — Should Exist</div>
+      <div class="m-item" style="background:var(--medium-bg); border-color:var(--medium-border)">
+        <span class="m-code" style="background:#FEF3C7; color:var(--medium)">M6</span>
+        <span class="m-text"><strong>Rituals / Ceremonies Page</strong> — What meetings exist, frequency, purpose, expected participants.</span>
+      </div>
+      <div class="m-item" style="background:var(--medium-bg); border-color:var(--medium-border)">
+        <span class="m-code" style="background:#FEF3C7; color:var(--medium)">M7</span>
+        <span class="m-text"><strong>Useful Links / Quick Access Page</strong> — Centralized Jira board, Slack channels, Google Drive, Figma, Miro, DataDog, key Grafana dashboards.</span>
+      </div>
+      <div class="m-item" style="background:var(--medium-bg); border-color:var(--medium-border)">
+        <span class="m-code" style="background:#FEF3C7; color:var(--medium)">M8</span>
+        <span class="m-text"><strong>Incident / Post-Mortem Log</strong> — Where does learning from production incidents live? Currently: nowhere.</span>
+      </div>
+      <div class="m-item" style="background:var(--medium-bg); border-color:var(--medium-border)">
+        <span class="m-code" style="background:#FEF3C7; color:var(--medium)">M9</span>
+        <span class="m-text"><strong>Decision Log / ADR Index</strong> — Navigable index of decisions with current status (active / superseded / deprecated).</span>
+      </div>
+      <div class="m-item" style="background:var(--medium-bg); border-color:var(--medium-border)">
+        <span class="m-code" style="background:#FEF3C7; color:var(--medium)">M10</span>
+        <span class="m-text"><strong>On-Call Runbook</strong> — Who is on call when, how alerts are escalated, what to do first.</span>
+      </div>
+
+      <div class="sub-label" style="color:var(--low); margin-top:24px">🟢 Nice to Have</div>
+      <div class="m-item" style="background:var(--low-bg); border-color:var(--low-border)">
+        <span class="m-code" style="background:#DCFCE7; color:var(--low)">M11</span>
+        <span class="m-text"><strong>Glossary</strong> — IISPN, CECOBAN, Portabilidade de Salário, SPEI, TEF, CUT, Nuclea, Balero, Pirinola. High value for new joiners and cross-team readers.</span>
+      </div>
+      <div class="m-item" style="background:var(--low-bg); border-color:var(--low-border)">
+        <span class="m-code" style="background:#DCFCE7; color:var(--low)">M12</span>
+        <span class="m-text"><strong>Team OKRs / Cycle Goals</strong> — Current and past cycle objectives. Provides context for why certain projects are active.</span>
+      </div>
+
+      <div class="sub-label">Action Points</div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A5.1</span><span class="a-text">Create the Team Identity page (mission, scope, countries). Even a rough version beats nothing.</span></div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A5.2</span><span class="a-text">Create a People / Team Directory page.</span></div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A5.3</span><span class="a-text">Create a Services Owned table (repos, countries, descriptions).</span></div>
+      <div class="action high"><span class="badge h">HIGH</span><span class="a-code">A5.4</span><span class="a-text">Create a Development Flow agreements page.</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A5.5</span><span class="a-text">Create an Onboarding Guide for new engineers.</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A5.6</span><span class="a-text">Create a Rituals page listing ceremonies, frequency, and participation expectations.</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A5.7</span><span class="a-text">Create a Useful Links / Quick Access page.</span></div>
+      <div class="action med"><span class="badge m">MEDIUM</span><span class="a-code">A5.8</span><span class="a-text">Create an On-Call Runbook.</span></div>
+      <div class="action low"><span class="badge l">LOW</span><span class="a-code">A5.9</span><span class="a-text">Create a Glossary page.</span></div>
+      <div class="action low"><span class="badge l">LOW</span><span class="a-code">A5.10</span><span class="a-text">Add a Post-Mortem/Incident Log section.</span></div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- MASTER ACTION LIST                                  -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head" style="background:#F5F3FF; border-bottom-color:#DDD6FE">
+      <div class="section-num" style="background:#7C3AED">★</div>
+      <div class="section-name" style="color:#5B21B6">Prioritized Master Action List</div>
+    </div>
+    <div class="section-body" style="padding:0">
+      <div class="master-wrap">
+        <table class="master">
+          <thead>
+            <tr><th style="width:40px">#</th><th>Action</th><th style="width:110px">Category</th><th style="width:120px">Owner</th></tr>
+          </thead>
+          <tbody>
+            <tr class="tier-row tier-h"><td colspan="4">🔴 HIGH — Do in next sprint</td></tr>
+            <tr class="row-h"><td>1</td><td>Write real content for the root home page</td><td>Structure</td><td>TL / EM</td></tr>
+            <tr class="row-h"><td>2</td><td>Create Team Identity page (mission, scope, countries)</td><td>Missing</td><td>EM / PM</td></tr>
+            <tr class="row-h"><td>3</td><td>Create People / Team Directory page</td><td>Missing</td><td>EM</td></tr>
+            <tr class="row-h"><td>4</td><td>Create Services Owned table</td><td>Missing</td><td>TL</td></tr>
+            <tr class="row-h"><td>5</td><td>Create Development Flow / Daily Agreements page</td><td>Missing</td><td>Team</td></tr>
+            <tr class="row-h"><td>6</td><td>Move Projects and Features to top level</td><td>Structure</td><td>Anyone</td></tr>
+            <tr class="row-h"><td>7</td><td>Fill or archive the 3 empty project pages</td><td>Structure</td><td>Feature owners</td></tr>
+            <tr class="row-h"><td>8</td><td>Define and document the naming convention</td><td>Naming</td><td>TL</td></tr>
+            <tr class="row-h"><td>9</td><td>Adopt [Document_Type] prefix for all discovery/briefing pages</td><td>Naming</td><td>All</td></tr>
+            <tr class="row-h"><td>10</td><td>Create a Discovery template and pin it in Discoveries</td><td>Pattern</td><td>TL</td></tr>
+            <tr class="row-h"><td>11</td><td>Add metadata blocks to all existing discovery/briefing pages</td><td>Pattern</td><td>Authors</td></tr>
+            <tr class="row-h"><td>12</td><td>Reformat Life Jacket RFC/ADR/PRD as tables</td><td>Quality</td><td>Anyone</td></tr>
+            <tr class="tier-row tier-m"><td colspan="4">🟡 MEDIUM — Do in next 2 sprints</td></tr>
+            <tr class="row-m"><td>13</td><td>Move Planning Poker under Working Agreements</td><td>Structure</td><td>Anyone</td></tr>
+            <tr class="row-m"><td>14</td><td>Standardize all page titles to Title Case</td><td>Naming</td><td>Anyone</td></tr>
+            <tr class="row-m"><td>15</td><td>Update root page title from "GMI" to "GMIFO"</td><td>Naming</td><td>Anyone</td></tr>
+            <tr class="row-m"><td>16</td><td>Create Project Page template</td><td>Pattern</td><td>TL</td></tr>
+            <tr class="row-m"><td>17</td><td>Create a Playbook template</td><td>Pattern</td><td>TL</td></tr>
+            <tr class="row-m"><td>18</td><td>Reformat Staging Users (IDs, country headers, fix typo)</td><td>Quality</td><td>Anyone</td></tr>
+            <tr class="row-m"><td>19</td><td>Resolve QRCode Notification discovery status</td><td>Quality</td><td>Author</td></tr>
+            <tr class="row-m"><td>20</td><td>Create Onboarding Guide</td><td>Missing</td><td>TL / EM</td></tr>
+            <tr class="row-m"><td>21</td><td>Create Rituals page</td><td>Missing</td><td>EM</td></tr>
+            <tr class="row-m"><td>22</td><td>Create Useful Links / Quick Access page</td><td>Missing</td><td>Anyone</td></tr>
+            <tr class="row-m"><td>23</td><td>Create On-Call Runbook</td><td>Missing</td><td>On-call leads</td></tr>
+            <tr class="tier-row tier-l"><td colspan="4">🟢 LOW — Backlog / when time allows</td></tr>
+            <tr class="row-l"><td>24</td><td>Add emoji to section pages consistently (or remove from root)</td><td>Naming</td><td>Anyone</td></tr>
+            <tr class="row-l"><td>25</td><td>Add rollback section to Certificate Update playbook</td><td>Quality</td><td>Author</td></tr>
+            <tr class="row-l"><td>26</td><td>Fix Grafana "goto" deep links with named saved dashboards</td><td>Quality</td><td>Anyone</td></tr>
+            <tr class="row-l"><td>27</td><td>Create Glossary page</td><td>Missing</td><td>Team</td></tr>
+            <tr class="row-l"><td>28</td><td>Add Incident / Post-Mortem Log section</td><td>Missing</td><td>Team</td></tr>
+            <tr class="row-l"><td>29</td><td>Add Team OKRs / Cycle Goals page</td><td>Missing</td><td>EM / PM</td></tr>
+            <tr class="row-l"><td>30</td><td>Write a "How to document at GMIFO" guide</td><td>Pattern</td><td>TL</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOING WELL -->
+  <div class="well">
+    <div class="well-title">🌟 What the Team Is Doing Well</div>
+    <div class="well-item">The <strong>Shuffle 2.0 Migration</strong> and <strong>TEF/CUT</strong> discoveries are engineering documentation at its best: answered questions, risk tables, effort estimates, full references. Use these as the <em>gold standard</em> for all future discoveries.</div>
+    <div class="well-item">The <strong>Maintenance Work Agreements</strong> page is clear, actionable, and well-maintained. The rotation model and priority order are easy to follow for anyone on call.</div>
+    <div class="well-item"><strong>Planning Poker Story Points</strong> is an example of concise, immediately usable reference documentation.</div>
+    <div class="well-item">The <strong>Certificate Update playbook</strong> shows the team can write excellent operational runbooks — that skill should be applied to other procedures.</div>
+    <div class="well-item">The consistent use of <strong>Jira links and Slack channel references</strong> throughout documents is a good habit that keeps information connected across tools.</div>
+  </div>
+
+  <!-- AGENDA -->
+  <div class="agenda">
+    <div class="agenda-title">📅 Suggested Meeting Agenda &nbsp;·&nbsp; 30–45 min</div>
+    <div class="agenda-row"><span class="agenda-time">5 min</span><span>Walk through findings summary — what's working, what isn't.</span></div>
+    <div class="agenda-row"><span class="agenda-time">10 min</span><span>Align on the new proposed structure. Agree on top-level sections.</span></div>
+    <div class="agenda-row"><span class="agenda-time">5 min</span><span>Agree on naming convention. Define the document type prefix list.</span></div>
+    <div class="agenda-row"><span class="agenda-time">5 min</span><span>Agree on a Discovery template. Pick one author to finalize and publish it.</span></div>
+    <div class="agenda-row"><span class="agenda-time">10 min</span><span>Assign owners for the 12 HIGH priority action points. Set a 2-sprint target.</span></div>
+    <div class="agenda-row"><span class="agenda-time">5 min</span><span>Decide: which empty project page gets filled first as the template reference?</span></div>
+  </div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  GMIFO Documentation Audit · Prepared 2026-03-27 · Global Money In From Others
+</div>
+
+</body>
+</html>
